@@ -1,0 +1,51 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  phpunit-commerce:
+    name: "DomainCommerce — Gateways, Checkout & Webhooks"
+    runs-on: ubuntu-24.04
+    steps:
+      - name: "Checkout Core OS (domain-system)"
+        uses: actions/checkout@v5
+        with:
+          repository: hadelrachid/domain-system
+          ref: main
+          fetch-depth: 1
+
+      - name: "Checkout Academy LMS (ponte de matrículas)"
+        uses: actions/checkout@v5
+        with:
+          repository: hadelrachid/academy
+          ref: main
+          path: src/Plugins/academy
+          fetch-depth: 1
+
+      - name: "Checkout DomainCommerce (este repositório)"
+        uses: actions/checkout@v5
+        with:
+          path: src/Plugins/commerce
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_sqlite, mbstring, zip, curl, openssl, dom, json
+          coverage: none
+
+      - run: composer install --no-interaction --prefer-dist
+
+      - name: "Executar Suíte PHPUnit do DomainCommerce"
+        run: >
+          vendor/bin/phpunit
+          tests/Unit/CommercePaymentGatewayTest.php
+          tests/Unit/CommerceSettingsAndStripeGatewayTest.php
+          tests/Unit/CommerceAcademyBridgeSimulationTest.php
+          tests/Unit/CheckoutSecurityTest.php
+          tests/Unit/WebhookSecurityAndIdempotencyTest.php
+          tests/Unit/AffiliateWebhooksAndInstallmentsTest.php
+          tests/Unit/SecurityAuditRegressionTest.php
+          tests/Architecture/NoExitOrHeaderTest.php
