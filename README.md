@@ -1,4 +1,4 @@
-# DomainCommerce (`v2.8.18`)
+# DomainCommerce (`v2.10.7`)
 
 > Extensão oficial **Estável e Homologada** para o ecossistema **[Domain-System OS](https://github.com/hadelrachid/domain-system)**.
 
@@ -6,10 +6,12 @@ Motor de comércio eletrônico, checkout desacoplado e liquidação financeira m
 
 ---
 
-## ✨ Principais Recursos (`v2.8.18`)
+## ✨ Principais Recursos (`v2.10.7`)
 
+- **Reembolso 1-Clique & Ledger Transacional (`commerce_refunds`):**
+  - Contrato segregado `RefundablePaymentGatewayInterface` (ISP), reembolsos totais e parciais via Mercado Pago em 1 clique, ledger transacional com `FOR UPDATE` + `idempotency_key`, estados explícitos (`requested`, `pending`, `approved`, `rejected`, `failed`) e reconciliação automática (`reconcilePendingRefunds()`).
 - **Liquidação Financeira Multigateway:**
-  - **Mercado Pago:** Pix Instantâneo (QR Code e Copia-e-Cola direto na tela), Cartão de Crédito até 12x, Boleto e Checkout Pro, com Webhook Secret (`x-signature` HMAC), seleção de ambiente Produção/Sandbox via radio buttons e validação em tempo real de credenciais.
+  - **Mercado Pago:** Pix Instantâneo (QR Code e Copia-e-Cola direto na tela), Cartão de Crédito até 12x, Boleto e Checkout Pro, resolução absoluta automática de `notification_url` (mesmo com `BASE_URL` relativo), Webhook Secret (`x-signature` HMAC), seleção de ambiente Produção/Sandbox e validação em tempo real de credenciais.
   - **PayPal:** Integração oficial Orders v2 para pagamentos globais com validação estrita de certificados SSL (`CURLOPT_SSL_VERIFYPEER => true`, `CURLOPT_SSL_VERIFYHOST => 2`) e teste OAuth2 ao vivo.
   - **Stripe:** Checkout seguro para cartões nacionais/internacionais e Apple Pay com suporte a chaves restritas (`rk_live_`) e SSL estrito.
   - **Webhooks de Afiliados:** Suporte a notificações idempotentes de Hotmart, Eduzz, Monetizze e ClickBank.
@@ -23,7 +25,7 @@ Motor de comércio eletrônico, checkout desacoplado e liquidação financeira m
 - **Integração Nativa via Eventos:**
   - Conecta-se de forma desacoplada ao **DomainDrop** (produtos físicos/dropshipping) e ao **Academy LMS** (matrículas automáticas em cursos) através do barramento de eventos (`payment.approved`, `payment.refunded`).
 - **Alta Performance:**
-  - Pacote ultraleve (~93 KB, 100% PHP 8.2 nativo), contribuindo para pontuações de **97% Mobile / 94% Desktop** no Google PageSpeed Insights.
+  - Pacote ultraleve (100% PHP 8.2 nativo), contribuindo para pontuações de **100/100/100/100 no Mobile e 100 no Desktop** no Google PageSpeed Insights.
 
 ---
 

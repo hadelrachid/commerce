@@ -1,4 +1,4 @@
-# DomainCommerce (`v2.8.18`)
+# DomainCommerce (`v2.10.7`)
 
 > Official **Stable & Certified** extension for the **[Domain-System OS](https://github.com/hadelrachid/domain-system)** ecosystem.
 
@@ -6,10 +6,12 @@ Decoupled e-commerce engine, multi-gateway checkout, and financial settlement co
 
 ---
 
-## ✨ Key Features (`v2.8.18`)
+## ✨ Key Features (`v2.10.7`)
 
+- **1-Click Refunds & Transactional Ledger (`commerce_refunds`):**
+  - ISP-compliant `RefundablePaymentGatewayInterface`, 1-click full & partial Mercado Pago refunds, transactional ledger with `FOR UPDATE` + `idempotency_key`, explicit refund states (`requested`, `pending`, `approved`, `rejected`, `failed`), and `reconcilePendingRefunds()`.
 - **Multi-Gateway Payment Settlement:**
-  - **Mercado Pago:** Instant Pix (in-page QR Code & Copy-Paste), Credit Cards up to 12x, Boleto, and Checkout Pro, with HMAC Webhook Secret (`x-signature`), Production/Sandbox radio selector, and live credential diagnostics.
+  - **Mercado Pago:** Instant Pix (in-page QR Code & Copy-Paste), Credit Cards up to 12x, Boleto, and Checkout Pro, automatic absolute `notification_url` resolution, HMAC Webhook Secret (`x-signature`), Production/Sandbox selector, and live credential diagnostics.
   - **PayPal:** Official Orders v2 global checkout integration with enforced SSL peer/host verification (`CURLOPT_SSL_VERIFYPEER => true`, `CURLOPT_SSL_VERIFYHOST => 2`) and live OAuth2 connection test.
   - **Stripe:** Official international card & Apple Pay checkout with restricted key (`rk_live_`) support and strict SSL enforcement.
   - **Affiliate Webhooks:** Idempotent webhook processing for Hotmart, Eduzz, Monetizze, and ClickBank.
@@ -23,7 +25,7 @@ Decoupled e-commerce engine, multi-gateway checkout, and financial settlement co
 - **Event-Driven Ecosystem Bridge:**
   - Decoupled integration with **DomainDrop** (physical/dropshipping orders) and **Academy LMS** (automated student enrollment) via `payment.approved` and `payment.refunded` events.
 - **High Performance:**
-  - Ultra-lightweight package (~93 KB, pure native PHP 8.2), engineered to preserve **97% Mobile / 94% Desktop** Google PageSpeed scores.
+  - Ultra-lightweight package (pure native PHP 8.2), engineered to preserve **100/100/100/100 Mobile & 100 Desktop** Google PageSpeed scores.
 
 ---
 
